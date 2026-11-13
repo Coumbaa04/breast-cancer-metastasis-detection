@@ -1,6 +1,6 @@
 wilds
-torch
-torchvision
+torch==2.14.1  # 2.15 plante sur macOS 14 (nn.Linear sur mps)
+torchvision==0.29.2  # version compatible avec torch 2.14.1
 pandas
 numpy
 matplotlib
