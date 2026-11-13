@@ -101,5 +101,5 @@ Il vérifie les dimensions des images, les labels `0/1` et le type de sampler ut
 ### Important
 
 - La méthode B par lame et les augmentations T18 sont les comportements par défaut actuels sur `train`.
-- La méthode C « classe + lame » est étudiée dans `notebooks/T17-dataloader-pretraitement.ipynb`, mais n’est pas intégrée à `src/data.py`.
+- La méthode C « classe + lame » est étudiée dans `notebooks/T17_dataloader-pretraitement.ipynb`, mais n’est pas intégrée à `src/data.py`.
 - Les données et les splits officiels WILDS ne sont jamais modifiés.
