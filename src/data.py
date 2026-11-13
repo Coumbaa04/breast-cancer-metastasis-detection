@@ -5,11 +5,13 @@ from torch.utils.data import DataLoader, WeightedRandomSampler
 from torchvision import transforms
 from wilds.datasets.camelyon17_dataset import Camelyon17Dataset
 
-from src.config import DATA_ROOT
-
-IMAGE_SIZE = 224
-IMAGENET_MEAN = [0.485, 0.456, 0.406]
-IMAGENET_STD = [0.229, 0.224, 0.225]
+from src.augment import get_eval_transform, get_train_transform
+from src.config import (
+    DATA_ROOT,
+    IMAGE_SIZE,
+    IMAGENET_MEAN,
+    IMAGENET_STD,
+)
 
 
 def get_transform():
@@ -26,21 +28,28 @@ def get_transform():
     )
 
 
-def create_datasets(data_root: Path = DATA_ROOT):
-    """Crée les groupes officiels CAMELYON17-WILDS."""
+def create_datasets(data_root: Path = DATA_ROOT, augment_train: bool = True):
+    """Crée les groupes WILDS avec ou sans augmentation de train.
+
+    Args:
+        data_root: dossier racine contenant CAMELYON17-WILDS.
+        augment_train: applique T18 à train si True. Si False, reproduit
+            le prétraitement T17 sans augmentation aléatoire.
+    """
     dataset = Camelyon17Dataset(
         version="1.0",
         root_dir=str(data_root),
         download=False,
     )
 
-    transform = get_transform()
+    train_transform = get_train_transform() if augment_train else get_eval_transform()
+    eval_transform = get_eval_transform()
 
     return {  # Groupes officiels de WILDS
-        "train": dataset.get_subset("train", transform=transform),
-        "id_val": dataset.get_subset("id_val", transform=transform),
-        "val": dataset.get_subset("val", transform=transform),
-        "test": dataset.get_subset("test", transform=transform),
+        "train": dataset.get_subset("train", transform=train_transform),
+        "id_val": dataset.get_subset("id_val", transform=eval_transform),
+        "val": dataset.get_subset("val", transform=eval_transform),
+        "test": dataset.get_subset("test", transform=eval_transform),
     }
 
 
@@ -71,9 +80,14 @@ def create_dataloaders(
     batch_size: int = 40,
     num_workers: int = 0,
     balance_train: bool = True,
+    augment_train: bool = True,
 ):
-    """Crée les DataLoaders, avec équilibrage des lames sur train uniquement."""
-    datasets = create_datasets()
+    """Crée les DataLoaders avec les options T17 et T18.
+
+    ``balance_train`` contrôle le sampler T17.
+    ``augment_train`` contrôle les augmentations T18.
+    """
+    datasets = create_datasets(augment_train=augment_train)
     train_sampler = (
         create_slide_sampler(datasets["train"].dataset, datasets["train"])
         if balance_train

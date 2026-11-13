@@ -14,6 +14,10 @@ METADATA_PATH = CAMELYON_DIR / "metadata.csv"
 NOTEBOOKS_DIR = PROJECT_ROOT / "notebooks"
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
 
+IMAGE_SIZE = 224
+IMAGENET_MEAN = [0.485, 0.456, 0.406]
+IMAGENET_STD = [0.229, 0.224, 0.225]
+
 
 def check_data():
     """Vérifie que les données CAMELYON17 sont disponibles."""
