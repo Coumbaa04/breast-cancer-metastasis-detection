@@ -1,5 +1,19 @@
 # breast-cancer-metastasis-detection
 
+## Visualiser le suivi des expériences — T26
+
+Le registre des expériences est disponible dans [`docs/experiences.xlsx`](docs/experiences.xlsx).
+
+Pour l'ouvrir directement dans VS Code, installez l'extension recommandée **OpenXML Viewer** :
+
+```bash
+code --install-extension tmidorikawa.openxml-viewer
+```
+
+Ou ouvrez le projet dans VS Code : une recommandation d'installation apparaîtra automatiquement dans l'onglet Extensions.
+
+Après installation, faites un clic droit sur `docs/experiences.xlsx`, choisissez **Open With...**, puis **OpenXML Viewer**.
+
 ## Utiliser le DataLoader — ticket T17
 
 Le fichier `src/data.py` fournit la fonction `create_dataloaders()`. Elle prépare les images CAMELYON17-WILDS pour PyTorch : augmentations T18 optionnelles sur `train`, redimensionnement en `224 x 224`, conversion en tenseurs et normalisation ImageNet.
