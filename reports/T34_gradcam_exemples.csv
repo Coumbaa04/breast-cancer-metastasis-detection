@@ -1,0 +1,9 @@
+index_patch,label,score,prediction,categorie,priorite
+89696,1,1.0,1,vrai_positif,1.0
+76774,1,1.0,1,vrai_positif,1.0
+295876,0,2.6063688e-08,0,vrai_negatif,2.6063688e-08
+307287,0,2.7938905e-08,0,vrai_negatif,2.7938905e-08
+299900,0,0.9999999,1,faux_positif,0.9999999
+276217,0,0.99999976,1,faux_positif,0.99999976
+85614,1,2.0677087e-06,0,faux_negatif,2.0677087e-06
+88138,1,1.0770445e-05,0,faux_negatif,1.0770445e-05
