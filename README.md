@@ -2,7 +2,14 @@
 
 ## Visualiser le suivi des expériences — T26
 
-Le registre des expériences est disponible dans [`docs/experiences.xlsx`](docs/experiences.xlsx).
+Le registre lisible directement dans le dépôt est disponible dans
+[`docs/experiences.md`](docs/experiences.md). Une version tabulaire importable
+dans Excel, LibreOffice ou Google Sheets est disponible dans
+[`docs/experiences.csv`](docs/experiences.csv).
+
+Le fichier [`docs/experiences.xlsx`](docs/experiences.xlsx) est conservé comme
+sortie historique du générateur, mais le Markdown et le CSV sont les formats de
+référence pour consulter le suivi sans extension VS Code.
 
 Pour l'ouvrir directement dans VS Code, installez l'extension recommandée **OpenXML Viewer** :
 

@@ -1,0 +1,12 @@
+Ticket;Expérience;Split;N évaluation;Seuil;PR-AUC;ROC-AUC;Statut;Checkpoint / sortie
+T21;Baseline régression logistique;validation;1000;0,2;0,8997;;Documentée;—
+T21;Baseline régression logistique;test;1000;0,2;0,7136;;Documentée;—
+T22;Petit CNN;validation;34904;0,432;0,9130;0,9100;Documentée;~/camelyon_data/modeles/T22_cnn.pt
+T22;Petit CNN;test;85054;0,432;0,9260;0,9230;Documentée;~/camelyon_data/modeles/T22_cnn.pt
+T23;ResNet18 extracteur gelé;id_val;33560;0,5;0,9801;0,9767;Documentée;~/camelyon_data/modeles/T23_resnet_A.pt
+T23;ResNet18 extracteur gelé;validation;34904;0,5;0,9461;0,9398;Documentée;~/camelyon_data/modeles/T23_resnet_A.pt
+T23;ResNet18 extracteur gelé;test;85054;0,5;0,9698;0,9629;Documentée;~/camelyon_data/modeles/T23_resnet_A.pt
+T24;ResNet18 fine-tuning;validation;34904;0,5;0,9894;0,9875;Documentée;~/camelyon_data/modeles/T24_resnet_B.pt
+T24;ResNet18 fine-tuning;test;85054;0,5;0,9854;0,9811;Documentée;~/camelyon_data/modeles/T24_resnet_B.pt
+T25;DenseNet121 sur 3 000 patchs;validation fixe;3000;0,5;0,9607;0,9533;Documentée;~/camelyon_data/modeles/T25_densenet121_A.pt
+T25;ResNet18 sur les mêmes 3 000 patchs;validation fixe;3000;0,5;0,9454;0,9375;Documentée;~/camelyon_data/modeles/T23_resnet_A.pt
