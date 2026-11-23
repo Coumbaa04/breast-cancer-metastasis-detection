@@ -10,8 +10,11 @@ DATA_ROOT = Path(
 
 CAMELYON_DIR = DATA_ROOT / "camelyon17_v1.0"
 METADATA_PATH = CAMELYON_DIR / "metadata.csv"
+MODELS_DIR = DATA_ROOT / "modeles"
+PREDICTIONS_DIR = DATA_ROOT / "predictions"
 
 NOTEBOOKS_DIR = PROJECT_ROOT / "notebooks"
+REPORTS_DIR = PROJECT_ROOT / "reports"
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
 
 IMAGE_SIZE = 224

@@ -6,3 +6,10 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .venv/
+camelyon_data/
+modeles/
+checkpoints/
+predictions/
+*.pt
+*.pth
+*.ckpt
