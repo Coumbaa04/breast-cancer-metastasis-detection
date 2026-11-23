@@ -2,30 +2,10 @@ from pathlib import Path
 
 import torch
 from torch.utils.data import DataLoader, WeightedRandomSampler
-from torchvision import transforms
 from wilds.datasets.camelyon17_dataset import Camelyon17Dataset
 
 from src.augment import get_eval_transform, get_train_transform
-from src.config import (
-    DATA_ROOT,
-    IMAGE_SIZE,
-    IMAGENET_MEAN,
-    IMAGENET_STD,
-)
-
-
-def get_transform():
-    """Prétraitement commun aux images."""
-    return transforms.Compose(
-        [
-            transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)),  # Images en 224 x 224
-            transforms.ToTensor(),  # Pixels convertis entre 0 et 1
-            transforms.Normalize(  # Normalisation ImageNet
-                mean=IMAGENET_MEAN,
-                std=IMAGENET_STD,
-            ),
-        ]
-    )
+from src.config import DATA_ROOT
 
 
 def create_datasets(data_root: Path = DATA_ROOT, augment_train: bool = True):
