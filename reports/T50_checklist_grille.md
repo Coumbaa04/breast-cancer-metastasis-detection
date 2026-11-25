@@ -38,7 +38,7 @@ Aucun critère n'est oublié. Pour deux critères (3c et 4c), certaines limites 
 
 | Critère | Où c'est traité | Tickets | Preuve | Autoévaluation |
 |---|---|---|---|---|
-| a) Données d'imagerie et prétraitement | Rapport §2.2 et §3 | T09, T13, T17, T18, T19 | 455 954 patchs de 96 × 96 px ; DataLoader commun (`src/data.py`) ; redimensionnement 224 px et normalisation ImageNet ; augmentation à l'entraînement ; Macenko : écarts de couleur entre hôpitaux réduits de 32 à 56 % | Acquis |
+| a) Données d'imagerie et prétraitement | Rapport §2.2 et §3 | T09, T13, T17, T18, T19, T32.2 | 455 954 patchs de 96 × 96 px ; DataLoader commun (`src/data.py`) ; redimensionnement 224 px et normalisation ImageNet ; augmentation à l'entraînement ; Macenko dans T32.2 ; filtre des patchs très vides documenté | Acquis |
 | b) Analyse exploratoire et visualisation | Rapport §2.3 à §2.5, figures 1 à 3 | T10, T12, T14, T15 | Faux 50/50 (0,1 % à 92,8 % de tumoral selon la lame) ; 3 lames = 57,8 % des patchs tumoraux ; écart de couleur entre hôpitaux d'environ 50 points contre moins de 7 entre classes | Acquis |
 | c) Enjeux et limites des données | Rapport §2.1, §2.6 et §2.8 (tableau 5) | T07, T11, T13 | Choix argumenté de WILDS ; absence de fuite vérifiée (0 patiente et 0 lame communes entre train, val et test) ; patchs presque vides : 18,9 % des sains contre 2,0 % des tumoraux ; aucune lame saine | Acquis |
 | d) Contexte clinique (patch → patient) | Rapport §1.2, §2.7 et §4 | T06, T16, T33 | Trois niveaux patch, lame, patiente expliqués ; correspondance WILDS / `stage_labels.csv` vérifiée (50 sur 50) ; règles pN validées sur 100 patientes (100 % d'accord) | Acquis |
@@ -47,9 +47,9 @@ Aucun critère n'est oublié. Pour deux critères (3c et 4c), certaines limites 
 
 | Critère | Où c'est traité | Tickets | Preuve | Autoévaluation |
 |---|---|---|---|---|
-| a) Choix et conception des CNN | Rapport §3 | T21, T22, T23, T24, T25 | Progression justifiée : régression logistique → petit CNN (PR-AUC test 0,926) → ResNet18 gelé (0,970) → ResNet18 fine-tuné (0,985) ; 4 configurations de fine-tuning comparées sur la validation ; DenseNet121 comparé à ResNet18 | Acquis |
+| a) Choix et conception des CNN | Rapport §3 | T21, T22, T23, T24, T25, T32.2 | Progression justifiée : régression logistique → petit CNN (PR-AUC test 0,926) → ResNet18 gelé (0,970) → ResNet18 fine-tuné (0,985) → pipeline final ResNet18 + Macenko ; 4 configurations de fine-tuning comparées sur la validation ; DenseNet121 comparé à ResNet18 | Acquis |
 | b) Gestion du déséquilibre | Rapport §2.3 et §3 | T17, T20 | Sampler par lame (3 méthodes comparées) ; jeux de test réalistes de 50 % à 2 % de tumeur : la précision passe de 90 % à 15,5 % alors que l'accuracy reste à 90 % | Acquis |
-| c) Entraînement et évaluation (patch et patient) | Rapport §3 et §4 | T08, T24, T28, T29, T30, T33 | Métriques et règle du seuil fixées avant l'entraînement ; seuil choisi sur la validation uniquement ; intervalles de confiance par bootstrap par lame (rappel entre 54 % et 89 %) ; calibration ; démonstration lame et patiente (type juste pour 60 % des lames, 13 stades sur 17) | Acquis |
+| c) Entraînement et évaluation (patch et patient) | Rapport §3 et §4 | T08, T24, T28, T29, T30, T32.2, T33 | Métriques et règle du seuil fixées avant l'entraînement ; seuil choisi sur la validation uniquement ; T32.2 utilise une cible de rappel de 95 % et compte les patchs tumoraux filtrés comme ratés dans le rappel honnête ; intervalles par lame ; calibration ; démonstration lame et patiente | Acquis |
 | d) Explication de la méthodologie et des prédictions | Rapport §3 et §4 | T43, T44 | Méthodologie rédigée de bout en bout ; résultats commentés par hôpital, par lame et par patiente | Acquis |
 
 **Limite expliquée dans le rapport :** chaque modèle n'a été entraîné qu'une fois (la stabilité selon la graine), et le stade pN ne peut être que démontré, car la plupart des patientes n'ont qu'un ganglion sur cinq dans WILDS. Ces deux limites sont expliquées dans le rapport.
@@ -59,7 +59,7 @@ Aucun critère n'est oublié. Pour deux critères (3c et 4c), certaines limites 
 | Critère | Où c'est traité | Tickets | Preuve | Autoévaluation |
 |---|---|---|---|---|
 | a) Outils d'interprétabilité | Rapport §5 | T34, T35 | Grad-CAM sur 8 exemples ; LIME sur 12 exemples ; comparaison chiffrée des deux méthodes ; test de floutage (fausse alerte : baisse de 0,954 avec la zone LIME contre 0,047 avec la zone Grad-CAM) | Acquis |
-| b) Impact du domain shift | Rapport §2.5 et §4 | T15, T19, T31, T32 | Perte de 6 à 9 points d'accuracy sur un hôpital jamais vu ; ablation sur la couleur : Macenko porte la ROC-AUC test de 92,5 % à 98,0 % | Acquis |
+| b) Impact du domain shift | Rapport §2.5 et §4 | T15, T19, T31, T32, T32.2 | Perte de 6 à 9 points d'accuracy sur un hôpital jamais vu ; T32 montre un gain de ROC-AUC du petit CNN avec Macenko ; T32.2 teste Macenko sur le ResNet18 final | Acquis |
 | c) Limites (équité, biais, sur-apprentissage, transférabilité clinique) | Rapport §6 | T30, T36, T38 | Faux négatifs classés (10,9 % de tumeurs ratées sur le test, 80 % avec un score sous 0,5) ; biais des données, place du médecin, cadre réglementaire (MDR 2017/745, AI Act 2024/1689) | Acquis |
 
 **Limite expliquée dans le rapport :** l'équité selon l'âge ou l'origine des patientes ne peut pas être étudiée (ces informations n'existent pas dans WILDS), et le sur-apprentissage n'est pas mesuré sur plusieurs graines (T27).
