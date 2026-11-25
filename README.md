@@ -1,5 +1,102 @@
 # breast-cancer-metastasis-detection
 
+Projet de détection de métastases du cancer du sein sur des patchs
+CAMELYON17-WILDS. Les notebooks sont organisés par ticket. Les données, les
+checkpoints et les prédictions volumineuses restent en dehors de Git.
+
+## Installation et données
+
+Depuis la racine du dépôt :
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+jupyter lab
+```
+
+Le chemin de données attendu par défaut est :
+
+```text
+~/camelyon_data/camelyon17_v1.0/
+```
+
+Le dataset CAMELYON17-WILDS peut être préparé avec
+`notebooks/T09_telechargement_wilds.ipynb`. Pour utiliser un autre emplacement,
+définir `CAMELYON_DATA_DIR` avant de lancer Python ou Jupyter :
+
+```bash
+export CAMELYON_DATA_DIR=/chemin/vers/camelyon_data
+```
+
+Les chemins sont centralisés dans `src/config.py` :
+
+```text
+$CAMELYON_DATA_DIR/modeles/       checkpoints et poids
+$CAMELYON_DATA_DIR/predictions/   scores et prédictions CSV
+reports/figures/                  figures du projet
+reports/                          tableaux et synthèses
+```
+
+Les datasets, checkpoints et fichiers `*.pt`, `*.pth`, `*.ckpt` ne doivent pas
+être ajoutés à Git.
+
+## Checkpoints et modèle final
+
+T23 produit `T23_resnet_A.pt` et T24 produit `T24_resnet_B.pt`. Le pipeline
+final retenu dans T32.2 produit :
+
+```text
+~/camelyon_data/modeles/T32_2_resnet_macenko.pt
+```
+
+T32.2 reprend le ResNet18 fine-tuné de T24 et ajoute la normalisation Macenko,
+le filtre des patchs contenant plus de 60 % de pixels vides, les augmentations
+géométriques sans augmentation de couleur et une cible de rappel de 95 %. Le
+checkpoint reste volontairement hors Git.
+
+Les scores T24 et T32.2 ne sont pas directement comparables : T32.2 utilise un
+filtre, un seuil et un ensemble de patchs différents. T24 reste la référence
+historique ; T32.2 est le pipeline final retenu par l’équipe.
+
+## Ordre d'exécution recommandé
+
+1. T09 : téléchargement et préparation des données.
+2. T10 à T16 : exploration, qualité, couleurs, fuites et labels pN.
+3. T17 puis T18 : DataLoader, prétraitement et augmentations.
+4. T19 puis T20 : Macenko et déséquilibre réaliste.
+5. T21 à T25 : modèles de référence, CNN, ResNet18 et comparaison d’architectures.
+6. T28 à T31 : évaluation patch, intervalles, calibration et domain shift.
+7. T32 : ablation des traitements de couleur sur le petit CNN.
+8. T33 à T36 : agrégation pN, Grad-CAM, LIME et analyse des faux négatifs.
+9. T32.2 : entraînement et évaluation du pipeline final ResNet18 + Macenko.
+
+T22, T23, T24, T25, T32 et T32.2 peuvent nécessiter plusieurs heures et/ou un
+GPU. T32.2 ne doit pas être relancé uniquement pour consulter ses résultats si
+le checkpoint externe et ses sorties sont déjà disponibles.
+
+## Tests
+
+Depuis la racine du dépôt et après installation :
+
+```bash
+python -m pytest -q src/test_evaluation.py
+python -m src.test_data
+python -m src.config
+```
+
+Ces commandes vérifient les métriques, le DataLoader et la présence des données.
+Elles ne lancent aucun entraînement.
+
+## Sorties principales
+
+- `~/camelyon_data/modeles/` : checkpoints T22, T23, T24 et T32.2 ;
+- `~/camelyon_data/predictions/` : scores CSV de T22 à T30 ;
+- `reports/figures/` : courbes, calibration, Grad-CAM et comparaison LIME ;
+- `reports/T34_gradcam_exemples.csv` : exemples sélectionnés pour T34 ;
+- `docs/experiences.md` et `docs/experiences.csv` : registre lisible des expériences.
+
 ## Visualiser le suivi des expériences — T26
 
 Le registre lisible directement dans le dépôt est disponible dans
