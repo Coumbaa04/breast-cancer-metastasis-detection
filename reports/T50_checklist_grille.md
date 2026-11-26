@@ -52,7 +52,7 @@ Aucun critère n'est oublié. Pour deux critères (3c et 4c), certaines limites 
 | c) Entraînement et évaluation (patch et patient) | Rapport §3 et §4 | T08, T24, T28, T29, T30, T32.2, T33 | Métriques et règle du seuil fixées avant l'entraînement ; seuil choisi sur la validation uniquement ; T32.2 utilise une cible de rappel de 95 % et compte les patchs tumoraux filtrés comme ratés dans le rappel honnête ; intervalles par lame ; calibration ; démonstration lame et patiente | Acquis |
 | d) Explication de la méthodologie et des prédictions | Rapport §3 et §4 | T43, T44 | Méthodologie rédigée de bout en bout ; résultats commentés par hôpital, par lame et par patiente | Acquis |
 
-**Limite expliquée dans le rapport :** chaque modèle n'a été entraîné qu'une fois (la stabilité selon la graine), et le stade pN ne peut être que démontré, car la plupart des patientes n'ont qu'un ganglion sur cinq dans WILDS. Ces deux limites sont expliquées dans le rapport.
+**Limite expliquée dans le rapport :** la stabilité selon la graine est évaluée dans T27 sur trois graines, mais uniquement pendant les trois premières époques ; elle n'est donc pas garantie après un entraînement complet de dix époques. Le stade pN ne peut être que démontré, car la plupart des patientes n'ont qu'un ganglion sur cinq dans WILDS.
 
 ## 4. Interprétation, équité et éthique (10 %)
 
@@ -62,7 +62,7 @@ Aucun critère n'est oublié. Pour deux critères (3c et 4c), certaines limites 
 | b) Impact du domain shift | Rapport §2.5 et §4 | T15, T19, T31, T32, T32.2 | Perte de 6 à 9 points d'accuracy sur un hôpital jamais vu ; T32 montre un gain de ROC-AUC du petit CNN avec Macenko ; T32.2 teste Macenko sur le ResNet18 final | Acquis |
 | c) Limites (équité, biais, sur-apprentissage, transférabilité clinique) | Rapport §6 | T30, T36, T38 | Faux négatifs classés (10,9 % de tumeurs ratées sur le test, 80 % avec un score sous 0,5) ; biais des données, place du médecin, cadre réglementaire (MDR 2017/745, AI Act 2024/1689) | Acquis |
 
-**Limite expliquée dans le rapport :** l'équité selon l'âge ou l'origine des patientes ne peut pas être étudiée (ces informations n'existent pas dans WILDS), et le sur-apprentissage n'est pas mesuré sur plusieurs graines (T27).
+**Limite expliquée dans le rapport :** l'équité selon l'âge ou l'origine des patientes ne peut pas être étudiée (ces informations n'existent pas dans WILDS), et la stabilité sur plusieurs graines n'est mesurée que sur les trois premières époques (T27).
 
 ## 5. Soutenance (20 %)
 
@@ -89,7 +89,7 @@ Ces limites sont connues et expliquées dans le rapport. Elles ne retirent aucun
 
 | Point | Ce qu'on en dit |
 |---|---|
-| Stabilité selon la graine (T27) non terminée | Chaque modèle n'a été entraîné qu'une fois : un petit écart entre modèles peut venir du hasard |
+| Stabilité selon la graine (T27) partielle | Trois graines donnent des résultats proches sur les trois premières époques, mais la stabilité après dix époques n'est pas vérifiée |
 | Carte de chaleur sur une lame entière (T37) non faite | Bonus trop coûteux en calcul et en stockage sur nos machines |
 
 ## Conclusion

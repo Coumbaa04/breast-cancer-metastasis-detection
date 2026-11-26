@@ -38,7 +38,7 @@ L'analyse des faux négatifs (T36, règle à 95 %) permet de mieux comprendre qu
 ## 4. Fiabilité des scores et sur-apprentissage
 
 - **Les scores ne sont pas toujours de vraies probabilités.** Ils sont très concentrés près de 0 et de 1. Aux extrêmes, ils sont plutôt fiables, mais entre les deux ils sont instables. Un score de 0,6 ne veut donc pas forcément dire « 60 % de chances d'être un cancer » (T30, mesuré sur un échantillon de 1 500 patchs).
-- **La stabilité d'un entraînement à l'autre** reste à vérifier (T27). Les écarts importants entre les hôpitaux connus et inconnus (T31) montrent déjà que le modèle dépend en partie des hôpitaux d'entraînement.
+- **La stabilité d'un entraînement à l'autre** est bonne dans T27 sur trois graines pendant les trois premières époques (AP moyenne de 98,38 %, écart-type de 0,044 point), mais elle n'est pas vérifiée après un entraînement complet de dix époques. Les écarts importants entre les hôpitaux connus et inconnus (T31) montrent déjà que le modèle dépend en partie des hôpitaux d'entraînement.
 
 ## 5. La place du médecin
 
@@ -55,7 +55,7 @@ Avant d'utiliser ce type d'outil à l'hôpital, plusieurs étapes seraient néce
 
 - **Le tester sur d'autres données :** d'autres hôpitaux, d'autres pays et d'autres scanners, puis dans une vraie étude clinique.
 - **Régler le seuil pour chaque hôpital**, puisque nous avons vu qu'il ne se transpose pas bien (T29, T36).
-- **Réduire les différences de couleur entre hôpitaux :** la normalisation de Macenko a aidé le petit CNN (T32), mais elle n'a pas été testée sur le modèle final.
+- **Réduire les différences de couleur entre hôpitaux :** la normalisation de Macenko a aidé le petit CNN (T32) et a ensuite été intégrée et évaluée sur le ResNet18 final (T32.2). Ce résultat repose toutefois sur un seul entraînement et une seule image de référence ; il devrait être confirmé sur d'autres graines et d'autres données.
 - **Faire vérifier les cas ratés par un pathologiste**, pour distinguer les vraies erreurs du modèle des labels discutables.
 - **Suivre les performances dans le temps**, par exemple après un changement de scanner ou de protocole de coloration.
 - **Respecter le cadre réglementaire :** un logiciel d'aide au diagnostic est un dispositif médical, soumis au marquage CE (règlement (UE) 2017/745). L'AI Act (règlement (UE) 2024/1689) le classe parmi les systèmes à haut risque, qui doivent notamment prévoir une supervision humaine et une documentation claire.
